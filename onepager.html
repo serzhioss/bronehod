@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бронеход — onepager</title>
+<style>
+  :root { --bg: #15161a; --panel: #1f2127; --line: #33363e; --text: #eef0f2; --muted: #9aa0aa; --ours: #19b3a6; --theirs: #ff5a3d; --accent: #ffd600; --ok: #3cdc78;
+    --font: 'Onest', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1060px; margin: 0 auto; padding: 26px 28px 22px; }
+  header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 30px; letter-spacing: .14em; }
+  .logo i { width: 30px; height: 21px; background: var(--accent); clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 0, 100% 100%, 0 100%); }
+  .play { margin-left: auto; background: var(--accent); color: #15161a; font-weight: 900; letter-spacing: .1em; text-decoration: none; padding: 12px 26px; border-radius: 12px; box-shadow: 0 4px 0 #b39600; }
+  .lead { font-size: 18px; line-height: 1.45; margin: 14px 0 16px; }
+  .lead b { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+  .shot { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+  .grid > div > section:first-child { margin-top: 0; }
+  h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  p, li { font-size: 14px; line-height: 1.45; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  li + li { margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  td, th { padding: 4px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; border-top: 0; }
+  td:first-child { color: var(--muted); white-space: nowrap; }
+  .us { color: var(--ours); font-weight: 700; }
+  footer { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  footer b { color: var(--text); }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .play { margin-left: 0; } .page { padding: 18px 14px; } }
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    .page { max-width: none; padding: 0; } .lead { font-size: 15px; margin: 8px 0 10px; } p, li { font-size: 11.5px; } table { font-size: 11px; }
+    section { padding: 8px 12px; margin-top: 8px; } .play { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo"><i></i>БРОНЕХОД</div>
+    <a class="play" href="./">ИГРАТЬ</a>
+  </header>
+  <p class="lead">Командные танковые бои <b>5 на 5</b> в браузере. <b>3D</b> с камерой за танком, бой на <b>2,5 минуты</b>, броня с углами и рикошетами. Открывается по ссылке, без установки и регистрации, на ПК и телефоне.</p>
+
+  <div class="grid">
+    <div>
+      <img class="shot" src="img/shot.webp" alt="Бой в 3D: камера за танком, деревня, союзники и база">
+      <section>
+        <h2>Идея</h2>
+        <p>Мобильные танковые PvP доказали формулу «короткий бой + ангар». Мы переносим её в браузер и делаем понятнее: прицел цветом подсказывает, пробьёшь ли (<span style="color:var(--ok)">зелёный</span> / <span style="color:var(--accent)">жёлтый</span> / <span style="color:var(--theirs)">красный</span>), а каждый бой идёт на новой зеркальной карте — честно для обеих сторон.</p>
+      </section>
+      <section>
+        <h2>Что делает игрок</h2>
+        <ul>
+          <li>Выбирает танк: лёгкий, средний, тяжёлый, ПТ-САУ, сверхтяжёлый — у каждого своя роль.</li>
+          <li>В бою ставит лоб ромбом, бьёт в борт и корму, прячется в кустах (засвет), захватывает базу.</li>
+          <li>После боя — кредиты и опыт: прокачка орудия, двигателя и корпуса, новые танки, 12 задач.</li>
+          <li>Новичка ведёт обучающий бой 1 на 1; после гибели можно смотреть за союзниками.</li>
+        </ul>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>Чем выделяется</h2>
+        <table>
+          <tr><th></th><th>Типичный жанр</th><th class="us">Бронеход</th></tr>
+          <tr><td>Вход</td><td>установка, гигабайты</td><td>ссылка, ~0,7 МБ до боя</td></tr>
+          <tr><td>Броня</td><td>надо знать модели</td><td>цвет прицела, вид сверху</td></tr>
+          <tr><td>Карты</td><td>заученные</td><td>новая каждый бой</td></tr>
+          <tr><td>Деньги</td><td>платные снаряды</td><td>только косметика</td></tr>
+        </table>
+      </section>
+      <section>
+        <h2>Прототип (готово)</h2>
+        <ul>
+          <li>30–40 минут до открытия всех танков; бой 2,5 мин, 5 танков, 3 типа карт, боты с ролями.</li>
+          <li>3D на three.js и 2D-вид для слабых устройств, один детерминированный движок.</li>
+          <li>Баланс проверен симулятором: 150 боёв за 7 с, стороны 49% / 47%. 8 групп автотестов.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>План полной игры — 6 месяцев</h2>
+        <table>
+          <tr><td>1</td><td>Вертикальный срез: 3D-модели, анимации, 8 танков, обучение</td></tr>
+          <tr><td>2</td><td>Онлайн 5×5: сервер считает тот же движок</td></tr>
+          <tr><td>3</td><td>Матчмейкинг, аккаунты, античит</td></tr>
+          <tr><td>4</td><td>15 танков, 6 карт, режимы, взводы</td></tr>
+          <tr><td>5</td><td>Сезонный пропуск и косметика, клановая лига</td></tr>
+          <tr><td>6</td><td>Веб-порталы (Yandex Games, CrazyGames, Poki) и Steam (F2P), релиз</td></tr>
+        </table>
+      </section>
+      <section>
+        <h2>Как помогал AI</h2>
+        <ul>
+          <li><b>Claude</b> — движок, боты, 3D, интерфейс, тесты и симулятор баланса.</li>
+          <li><b>FLUX.2 Klein</b> (локально) — спрайты танков, дома, камни, кусты, текстуры.</li>
+          <li><b>ACE-Step</b> — музыка; <b>Silero TTS</b> — голос экипажа.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <footer><span>Автор: <b>Сергей Румянцев</b></span><span>Команда полной игры: 4 человека + AI</span><span>Монетизация: косметика, сезонный пропуск, реклама за удвоение награды — без продажи силы</span></footer>
+</div>
+</body>
+</html>

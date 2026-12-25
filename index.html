@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бронеход</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Ангар -->
+  <section id="hangar" class="screen">
+    <header class="top">
+      <div class="logo"><span class="logo-mark"></span>БРОНЕХОД</div>
+      <div class="wallet">
+        <div class="chip"><span class="lbl">Кредиты</span><b id="credits">0</b></div>
+        <div class="chip"><span class="lbl">Опыт</span><b id="xp">0</b></div>
+        <div class="chip ghost"><span class="lbl">Бои / победы</span><b id="record">0 / 0</b></div>
+        <button class="icon-btn" id="sound" title="Звуки и голос экипажа"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        <button class="icon-btn" id="music" title="Музыка">♪</button>
+        <button class="icon-btn" id="help" title="Как играть">?</button>
+      </div>
+    </header>
+    <div class="hangar-grid">
+      <aside class="panel tanks">
+        <h3>Техника</h3>
+        <div id="tankList"></div>
+      </aside>
+      <main class="stage">
+        <div class="stage-head">
+          <div><div class="cls" id="tCls"></div><h1 id="tName"></h1></div>
+          <div class="tag" id="tTag"></div>
+        </div>
+        <canvas id="preview" width="420" height="300"></canvas>
+        <p class="desc" id="tDesc"></p>
+        <div class="stats" id="tStats"></div>
+      </main>
+      <aside class="panel side">
+        <h3>Прокачка</h3>
+        <div id="ups"></div>
+        <h3>Задачи</h3>
+        <div id="missions"></div>
+      </aside>
+    </div>
+    <footer class="battle-bar">
+      <label class="map-pick">Карта
+        <select id="mapSel"></select>
+      </label>
+      <label class="map-pick">Вид
+        <select id="viewSel"><option value="3d">3D</option><option value="2d">2D сверху</option></select>
+      </label>
+      <div class="mode">Бой 5 на 5 · 5 минут · уничтожь всех или захвати базу</div>
+      <button class="btn-tut" id="tutBtn" title="Бой 1 на 1 с подсказками, 2 минуты">Обучение</button>
+      <button class="btn-go" id="go">В БОЙ</button>
+    </footer>
+  </section>
+
+  <!-- Бой -->
+  <section id="battle" class="screen" hidden>
+    <canvas id="cv"></canvas>
+    <canvas id="cv3" hidden></canvas>
+    <canvas id="ov" hidden></canvas>
+    <div class="hud-top">
+      <div class="roster" id="rosterA"></div>
+      <div class="center">
+        <div class="score"><b id="aliveA">5</b><span id="timer">5:00</span><b id="aliveB">5</b></div>
+        <div class="caps">
+          <div class="cap a"><i id="capA"></i></div>
+          <div class="cap b"><i id="capB"></i></div>
+        </div>
+      </div>
+      <div class="roster right" id="rosterB"></div>
+    </div>
+    <div class="feed" id="feed"></div>
+    <div class="me">
+      <div class="me-name" id="meName"></div>
+      <div class="hpbar"><i id="meHp"></i><span id="meHpT"></span></div>
+      <div class="me-row"><span id="meReload">Заряжено</span><span id="meDmg">Урон 0</span></div>
+    </div>
+    <canvas id="mini" width="220" height="160"></canvas>
+    <div class="tip" id="tip" hidden></div>
+    <div class="cam-hint" id="camHint" hidden>C — камера: <b id="camMode">сверху</b></div>
+    <div class="spec" id="spec" hidden>
+      <button id="specPrev" title="Предыдущий союзник (← или A)">‹</button>
+      <div class="spec-mid"><small>Камера союзника</small><b id="specName"></b><i><s id="specHp"></s></i></div>
+      <button id="specNext" title="Следующий союзник (→, D, пробел или клик)">›</button>
+      <button id="specSpeed" class="spec-speed" title="Скорость боя после гибели">×4</button>
+    </div>
+    <div class="banner" id="banner" hidden></div>
+    <button class="icon-btn pause-btn" id="pauseBtn" title="Пауза">❚❚</button>
+    <div class="touch" id="touch" hidden>
+      <div class="stick" id="stickL"><i></i></div>
+      <div class="stick aim" id="stickR"><i></i><span>огонь</span></div>
+    </div>
+  </section>
+
+  <!-- Итоги -->
+  <section id="result" class="screen" hidden>
+    <div class="result-card">
+      <div class="res-kicker" id="resHow"></div>
+      <h1 id="resTitle"></h1>
+      <div class="res-grid" id="resStats"></div>
+      <div class="res-reward" id="resReward"></div>
+      <div class="res-table" id="resTable"></div>
+      <div class="res-new" id="resNew"></div>
+      <button class="btn-go" id="toHangar">В АНГАР</button>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+</div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
